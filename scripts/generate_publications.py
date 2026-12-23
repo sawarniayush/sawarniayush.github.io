@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import re
+from html import escape
 from pathlib import Path
 from typing import Dict, Iterable, List, Tuple
 
@@ -58,7 +59,7 @@ def _parse_entry(entry: str) -> Dict[str, str]:
     if not match:
         raise ValueError(f"Invalid BibTeX entry: {entry}")
     entry_type = match.group("type").lower()
-    body = entry[match.end():].rstrip("}").strip()
+    body = entry[match.end():-1].strip()
 
     fields: Dict[str, str] = {"entrytype": entry_type, "key": match.group("key").strip()}
 
@@ -129,121 +130,100 @@ def _format_authors(author_field: str, author_note: str | None) -> str:
     ]
     formatted = []
     for name in authors:
-        if name.lower() == PRIMARY_AUTHOR.lower():
-            formatted.append(f"<strong>{name}</strong>")
-        else:
-            formatted.append(name)
+        display = escape(name)
+        if name.rstrip("*").casefold() == PRIMARY_AUTHOR.casefold():
+            display = f"<strong>{display}</strong>"
+        formatted.append(display)
     author_text = ", ".join(formatted)
     if author_note:
-        author_text = f"{author_text} {author_note.strip()}"
+        author_text += f" {escape(author_note)}"
     return author_text
 
 
 def _format_periodical(fields: Dict[str, str]) -> str:
-    custom = fields.get("periodical", "").strip()
-    if custom:
-        return custom
-
-    entry_type = fields.get("entrytype", "")
-    year = fields.get("year", "").strip()
-    if entry_type in {"inproceedings", "article"}:
-        venue = fields.get("booktitle") or fields.get("journal") or ""
-        venue_html = venue.strip()
-        if venue_html:
-            return f"<em>{venue_html}</em> {year}".strip()
-    if entry_type in {"mastersthesis", "phdthesis"}:
-        school = fields.get("school", "").strip()
-        return school or year
-    return fields.get("periodical", "").strip()
+    if fields.get("periodical"):
+        return fields["periodical"]
+    if fields["entrytype"] in {"mastersthesis", "phdthesis"}:
+        label = "Master’s thesis" if fields["entrytype"] == "mastersthesis" else "PhD thesis"
+        return label + (" · " + fields["school"] if fields.get("school") else "")
+    return fields.get("booktitle") or fields.get("journal", "")
 
 
-def _build_links(fields: Dict[str, str]) -> List[str]:
-    links: List[str] = []
-    for field, label in LINK_FIELDS:
-        url = fields.get(field, "").strip()
-        if url:
-            links.append(
-                f'      <a href="{url}" class="btn btn-sm z-depth-0" role="button" target="_blank" style="font-size:12px;">{label}</a>'
-            )
-    return links
+def _citation(fields: Dict[str, str]) -> str:
+    """Keep presentation metadata and author markers out of copied citations."""
+    lines = ["@" + fields["entrytype"] + "{" + fields["key"] + ","]
+    for name in ("title", "author", "booktitle", "journal", "school", "volume",
+                 "number", "pages", "year", "publisher", "doi", "eprint", "archiveprefix", "url"):
+        value = fields.get(name, "")
+        if not value or (name == "url" and not value.startswith(("http://", "https://"))):
+            continue
+        if name == "author":
+            value = value.replace("*", "")
+        lines.append(f"  {name} = {{{value}}},")
+    return "\n".join(lines + ["}"])
 
 
-def _render_entry(fields: Dict[str, str], index: int) -> str:
-    title = fields.get("title", "").strip()
-    url = fields.get("url", "").strip()
-    author_note = fields.get("author_note", "").strip()
-    author_text = _format_authors(fields.get("author", ""), author_note if author_note else None)
-    periodical = _format_periodical(fields)
-    highlight = fields.get("highlight", "").strip()
-    highlight_html = ""
-    if highlight:
-        color = fields.get("highlight_color", "#e74d3c").strip() or "#e74d3c"
-        highlight_html = f' <strong><i style="color:{color}">{highlight}</i></strong>'
-    links = _build_links(fields)
-
-    parts = [
-        "<div class=\"pub-row\">",
-        "  <div class=\"col-sm-9\" style=\"position: relative;padding-right: 15px;padding-left: 20px;\">",
-    ]
+def _render_entry(fields: Dict[str, str]) -> str:
+    title = escape(fields.get("title", ""))
+    url = fields.get("url") or fields.get("pdf")
     if url:
-        parts.append(f'    <div class="title"><a href="{url}">{title}</a></div>')
-    else:
-        parts.append(f'    <div class="title"><a href="">{title}</a></div>')
-    prefix = " " if author_text.startswith("<") else ""
-    parts.append(f'    <div class="author">{prefix}{author_text}</div>')
-    if periodical or highlight_html:
-        periodical_html = periodical + highlight_html
-        parts.append(f"    <div class=\"periodical\">{periodical_html.strip()}</div>")
-    if links:
-        parts.append('    <div class="links">')
-        parts.extend(links)
-        parts.append("    </div>")
-    parts.append("  </div>")
-    parts.append("</div>")
-    parts.append("")
+        title = f'<a href="{escape(url)}">{title}</a>'
+    authors = _format_authors(fields.get("author", ""), fields.get("author_note"))
+    venue = escape(_format_periodical(fields))
+    if fields.get("year"):
+        if venue:
+            venue += "&nbsp;"
+        venue += f'<time>{escape(fields["year"])}</time>'
+    if fields.get("highlight"):
+        venue += f' <strong class="highlight">{escape(fields["highlight"])}</strong>'
+
+    key = escape(fields["key"])
+    parts = [
+        f'<li class="paper" id="{key}">',
+        f'  <h3>{title}</h3>',
+        f'  <div class="authors">{authors}</div>',
+        f'  <div class="venue">{venue}</div>',
+        '  <div class="actions">',
+    ]
+    for field, label in LINK_FIELDS:
+        if fields.get(field):
+            parts.append(f'    <a href="{escape(fields[field])}">{label}</a>')
+
+    abstract = fields.get("abstract") or fields.get("summary")
+    if abstract:
+        label = "Abstract" if fields.get("abstract") else "Short abstract"
+        text = escape(abstract)
+        if not fields.get("abstract") and url:
+            text += f' <a href="{escape(url)}">Full abstract ↗</a>'
+        parts.extend([
+            f'    <details name="{key}">',
+            f'      <summary>{label}</summary>',
+            f'      <div class="panel">{text}</div>',
+            '    </details>',
+        ])
+    parts.extend([
+        f'    <details name="{key}">',
+        '      <summary>BibTeX</summary>',
+        '      <div class="panel citation">',
+        '        <button type="button" hidden aria-live="polite">Copy</button>',
+        f'        <pre><code>{escape(_citation(fields))}</code></pre>',
+        '      </div>',
+        '    </details>',
+        '  </div>',
+        '</li>',
+    ])
     return "\n".join(parts)
 
 
-def _sort_key(fields: Dict[str, str]) -> Tuple[int, int]:
-    year_str = fields.get("year", "").strip()
-    try:
-        year_value = int(year_str)
-    except ValueError:
-        year_value = -10**9
-    order = fields.get("_order", 0)
-    return year_value, -order
-
-
 def _render(entries: Iterable[Dict[str, str]]) -> str:
-    output_lines = [
-        "<!-- This file is auto-generated by scripts/generate_publications.py. Do not edit by hand. -->",
-        '<h2 id="publications" style="margin: 2px 0px -15px;">Publications</h2>',
-        "",
-        '<div class="publications">',
-        '<ol class="bibliography">',
-        "",
-        "<li>",
+    lines = [
+        "<!-- Generated by scripts/generate_publications.py. Edit publications.bib instead. -->",
+        '<h2 id="publications">Publications</h2>',
+        '<ol class="publications">',
     ]
-
-    for index, entry in enumerate(entries):
-        output_lines.append(_render_entry(entry, index))
-
-    output_lines.extend([
-        "</li>",
-        "  ",
-        "<br>",
-        "",
-        "</ol>",
-        "</div>",
-        "",
-    ])
-
-    content = "\n".join(output_lines)
-    if not content.endswith("\n"):
-        content += "\n"
-    if not content.endswith("\n\n"):
-        content += "\n"
-    return content
+    lines.extend(_render_entry(paper) for paper in entries)
+    lines.append("</ol>")
+    return "\n".join(lines) + "\n"
 
 
 def _parse_args() -> argparse.Namespace:
@@ -259,12 +239,9 @@ def _parse_args() -> argparse.Namespace:
 def main() -> None:
     args = _parse_args()
     text = _load_bibtex()
-    entries = []
-    for order, entry in enumerate(_split_entries(text)):
-        fields = _parse_entry(entry)
-        fields["_order"] = order
-        entries.append(fields)
-    entries.sort(key=_sort_key, reverse=True)
+    entries = [_parse_entry(entry) for entry in _split_entries(text)]
+    # Stable ordering keeps papers from the same year in bibliography order.
+    entries.sort(key=lambda entry: entry.get("year", ""), reverse=True)
 
     content = _render(entries)
 

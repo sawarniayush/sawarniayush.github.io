@@ -254,7 +254,6 @@ PLATFORMS
 
 DEPENDENCIES
   github-pages
-  minima (~> 2.0)
   webrick (~> 1.8)
 
 BUNDLED WITH

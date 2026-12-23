@@ -1,0 +1,191 @@
+% Standalone CV. Compile with pdfLaTeX (twice for bookmarks and page count).
+% From the site root, run
+%   latexmk -pdf -outdir=_cv-build scripts/Resume-AyushSawarni.tex
+%   cp _cv-build/Resume-AyushSawarni.pdf assets/files/
+% Layout inspired by Doruk Cetin's Simple-CV, https://github.com/dcetin/Simple-CV
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=0.60in,bottom=0.90in,hmargin=0.72in,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scaled=0.965]{XCharter}
+\usepackage[defaultsans,scaled=0.91]{lato}
+\usepackage{microtype,xcolor,fancyhdr,lastpage,accsupp}
+\definecolor{ink}{HTML}{202126}
+\definecolor{muted}{HTML}{484C54}
+\definecolor{navy}{HTML}{194668}
+\definecolor{hairline}{HTML}{CECBCD}
+\usepackage[colorlinks,urlcolor=navy,linkcolor=ink,bookmarksopen]{hyperref}
+\hypersetup{pdftitle={Ayush Sawarni | Curriculum Vitae},pdfauthor={Ayush Sawarni},
+  pdfsubject={Operations Research, Stanford University},pdfdisplaydoctitle=true}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\smalltype}{\sffamily\fontsize{10}{12}\selectfont\color{muted}}
+\fancyfoot[L]{\smalltype Ayush Sawarni\quad\textperiodcentered\quad Curriculum Vitae}
+\fancyfoot[R]{\smalltype December 2026\qquad \textbf{\thepage}\,/\,\pageref*{LastPage}}
+
+% Use the same right edge for dates, conference venues, and preprint identifiers.
+\newlength{\sectiongap}
+\setlength{\sectiongap}{11pt}
+\newcommand{\cvsection}[1]{%
+  \par\addvspace{\sectiongap}\pdfbookmark[1]{#1}{#1}%
+  {\sffamily\bfseries\color{navy}\fontsize{11.7}{14}\selectfont
+    \BeginAccSupp{method=escape,ActualText={#1}}%
+    \textls[100]{\MakeUppercase{#1}}\EndAccSupp{}\enspace
+    \color{hairline}\leaders\hrule height 3.9pt depth -3.45pt\hfill\kern0pt\par}%
+  \nobreak\vspace{5pt}}
+\newcommand{\entry}[2]{#1\hfill{\smalltype #2}\par}
+\newcommand{\detail}[1]{{\color{muted}#1\par}}
+\newlength{\entrygap}
+\setlength{\entrygap}{9pt}
+\newcommand{\gap}{\par\vspace{\entrygap}}
+\newcommand{\sep}{\enspace{\color{muted}\textperiodcentered}\enspace}
+\newcommand{\me}{\textbf{Ayush Sawarni}}
+\newcommand{\project}[2]{\textbf{#1}\par\nobreak #2\par}
+\newcommand{\paper}[5][]{%
+  \entry{\parbox[t]{0.792\linewidth}{\raggedright
+    \href{#2}{\color{ink}\textbf{#3}}\par
+    {\fontsize{10.5}{13}\selectfont\detail{#5}}}}%
+    {\parbox[t]{0.20\linewidth}{\raggedleft
+      \href{#2}{\textbf{#4}}%
+      \if\relax\detokenize{#1}\relax\else\par\textcolor{navy}{(#1)}\fi}}}
+
+\begin{document}
+\raggedright\raggedbottom\color{ink}
+\fontsize{11}{13.8}\selectfont
+\begin{minipage}[c]{0.64\linewidth}
+  {\fontsize{33}{36}\selectfont Ayush Sawarni\par}
+  \vspace{3pt}
+  {\fontsize{12}{15}\selectfont PhD student in Operations Research, Stanford University\par}
+\end{minipage}%
+\begin{minipage}[c]{0.36\linewidth}
+  \raggedleft\sffamily\fontsize{10.5}{14}\selectfont
+  \href{mailto:ayushsaw@stanford.edu}{ayushsaw@stanford.edu}\\
+  \href{https://sawarniayush.github.io/}{sawarniayush.github.io}\\
+  \href{https://scholar.google.com/citations?user=U8TSPdAAAAAJ}{Google Scholar}\sep
+  \href{https://github.com/sawarniayush}{GitHub}
+\end{minipage}
+\par\vspace{9pt}
+\detail{\fontsize{10.3}{13.8}\selectfont\textit{Research interests}\quad Causal Inference, AI Deployment (Evaluation and Safety), and Decision-Making under Uncertainty.}
+
+\setlength{\entrygap}{7.5pt}
+\cvsection{Education}
+\entry{\textbf{Stanford University}\sep PhD in Operations Research}{2024--present}
+\detail{Department of Management Science and Engineering}
+\detail{Advised by \href{https://vsyrgkanis.com/}{Vasilis Syrgkanis}\sep \href{https://scail.stanford.edu/}{Stanford Causal AI Lab}}
+\gap
+\entry{\textbf{Indian Institute of Science}\sep MTech (Research) in Computer Science and Automation}{2021--2023}
+\detail{Advised by \href{https://www.csa.iisc.ac.in/~barman/}{Siddharth Barman}\sep
+  \href{https://sawarniayush.github.io/assets/files/thesis.pdf}{\textit{Bandit Algorithms: Fairness, Welfare, and Applications in Causal Inference}}}
+\gap
+\entry{\textbf{BITS Pilani}\sep BE (Hons.) in Electrical and Electronics Engineering}{2014--2018}
+
+\cvsection{Industry Experience}
+\entry{\textbf{Amazon}\sep Applied Science Intern, Personalization}{Summer 2026}
+Built new methods that combine observational and experimental data to train large-scale ranking models. The~models estimate how a customer would respond if we showed them the same products in a different order.
+\gap
+\entry{\textbf{Microsoft Research}\sep Research Fellow}{2023--2024}
+Designed contextual bandit algorithms that make many decisions in parallel. We showed that updating the policy just a few times, on a schedule fixed in advance, can be nearly as effective as updating it after every decision.
+\gap
+\entry{\textbf{Goldman Sachs}\sep Strats Analyst}{2018--2021}
+Built statistical models to detect anomalous trading activity. Led the redesign of the market data ingestion pipeline using Apache Spark, speeding up large-scale surveillance runs by about 30\%.
+
+\setlength{\entrygap}{9pt}
+\cvsection{Preprints}
+\paper{https://arxiv.org/abs/2611.09792}
+  {Knowing When to Intervene: Causal Evaluation of AI Agents}
+  {arXiv 2611.09792}
+  {\me, Wenqian Xing, Tijana Zrnic, Ramesh Johari, and Vasilis Syrgkanis}
+\gap
+\paper{https://arxiv.org/abs/2602.20571}
+  {CausalReasoningBenchmark: A Real-World Benchmark for Disentangled Evaluation of Causal Identification and Estimation}
+  {arXiv 2602.20571}
+  {\me, Jiyuan Tan, and Vasilis Syrgkanis}
+
+\cvsection{Publications}
+\paper{https://arxiv.org/abs/2510.19672}
+  {Policy Learning with Abstention}
+  {AISTATS 2026}
+  {\me, Jikai Jin, Justin Whitehouse, and Vasilis Syrgkanis}
+\gap
+\paper{https://arxiv.org/abs/2505.22820}
+  {Preference Learning with Response Time: Robust Losses and Guarantees}
+  {NeurIPS 2025}
+  {\me*, Sahasrajit Sarmasarkar*, and Vasilis Syrgkanis\quad\textit{*Equal contribution}}
+\gap
+\paper[Spotlight]{https://arxiv.org/abs/2404.06831}
+  {Generalized Linear Bandits with Limited Adaptivity}
+  {NeurIPS 2024}
+  {\me, Nirjhar Das, Siddharth Barman, and Gaurav Sinha}
+\gap
+\paper{https://arxiv.org/abs/2310.02023}
+  {Nash Regret Guarantees for Linear Bandits}
+  {NeurIPS 2023}
+  {\me, Soumyabrata Pal, and Siddharth Barman}
+\gap
+\paper{https://arxiv.org/abs/2305.04638}
+  {Learning Good Interventions in Causal Graphs via Covering}
+  {UAI 2023}
+  {\me, Rahul Madhavan, Gaurav Sinha, and Siddharth Barman}
+\gap
+\paper[Oral]{https://arxiv.org/abs/2205.13930}
+  {Fairness and Welfare Quantification for Regret in Multi-Armed Bandits}
+  {AAAI 2023}
+  {Siddharth Barman, Arindam Khan, Arnab Maiti, and \me\quad\textit{Alphabetical order}}
+
+\newpage
+\fontsize{11}{14}\selectfont
+\setlength{\sectiongap}{18pt}
+\setlength{\entrygap}{9pt}
+\cvsection{Ongoing Projects}
+\project{AI and software development at a large IT services firm}
+  {As AI coding agents become more capable, whom should firms hire to develop software? We ran a randomized field experiment to study how the gains from using these agents vary with a developer's skills and experience.}
+\gap
+\project{Constrained learning for personalized rankings}
+  {We study how to combine observational and experimental data to estimate the effects of high-dimensional treatments. We show when randomizing the positions of just a few items is enough to identify the effect of rearranging the recommendations a customer sees on a product page.}
+
+\cvsection{Seminars and Conference Presentations}
+\entry{\textbf{Instacart Economics Seminar}\sep Invited talk}{November 2026}
+\detail{Knowing When to Intervene: Causal Evaluation of AI Agents}
+\gap
+\entry{\textbf{RLEval Workshop, ACM CAIS}\sep Oral presentation\sep \href{https://rl-eval.github.io/}{Program}}{May 2026}
+\detail{CausalReasoningBenchmark: A Real-World Benchmark for Disentangled Evaluation\\of Causal Identification and Estimation}
+\gap
+\entry{\textbf{IISc Theory Seminar}\sep
+  \href{https://www.csa.iisc.ac.in/event/797/preference-learning-from-human-response-timea/}{Seminar page}\sep
+  \href{https://www.youtube.com/watch?v=wiPLQZZORlk}{Recording}}{June 2025}
+\detail{Preference Learning from Human Response Time}
+\gap
+\entry{\textbf{AAAI}\sep Oral presentation\sep \href{https://www.youtube.com/watch?v=W3B01V_Tl7Q}{Recording}}{February 2023}
+\detail{Fairness and Welfare Quantification for Regret in Multi-Armed Bandits}
+
+\cvsection{Honors and Awards}
+\setlength{\entrygap}{8pt}
+\entry{\href{https://www.csa.iisc.ac.in/student-medals/}{\textbf{Dr. MNS Swamy Medal}} for the best MTech (Research) thesis, Indian Institute of Science}{2024--2025}
+\gap
+\entry{\textbf{Reliance Foundation Scholar}, one of 40 postgraduate scholars in India}{2022}
+\gap
+\entry{\textbf{All-India Rank 3} in Computer Science, Graduate Aptitude Test in Engineering (GATE)}{2021}
+\gap
+\entry{\textbf{Winner}, India--EU ICT Standards oneM2M Hackathon}{2018}
+\gap
+\entry{\textbf{Runner-up}, national robotics competition, Ministry of Human Resource Development, India}{2016}
+
+\cvsection{Teaching and Service}
+\setlength{\entrygap}{9pt}
+\textbf{Teaching Assistant}, Stanford University\par
+\entry{\href{https://web.stanford.edu/class/msande226/}{MS\&E 226\sep Fundamentals of Data Science: Prediction, Inference, Causality}}{Autumn 2026}
+\entry{\href{https://stanford-msande233.github.io/spring25/}{MS\&E 233\sep Game Theory, Data Science and AI}}{Spring 2025, 2026}
+\gap
+\entry{\textbf{Teaching Assistant}, Indian Institute of Science}{2022}
+\detail{E0 225\sep Design and Analysis of Algorithms}
+\gap
+\entry{\textbf{Teaching Volunteer}, National Service Scheme}{2014--2016}
+\detail{Taught computer applications to women and children in Pilani and nearby villages.}
+\gap
+\textbf{Conference reviewer}\sep NeurIPS, ICLR, FOCS, SODA, and SOSA
+\end{document}

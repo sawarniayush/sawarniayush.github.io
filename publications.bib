@@ -1,36 +1,58 @@
+@misc{sawarni2026intervene,
+  title = {Knowing When to Intervene: Causal Evaluation of AI Agents},
+  author = {Ayush Sawarni and Wenqian Xing and Tijana Zrnic and Ramesh Johari and Vasilis Syrgkanis},
+  year = {2026},
+  eprint = {2611.09792},
+  archiveprefix = {arXiv},
+  periodical = {arXiv preprint},
+  url = {https://arxiv.org/abs/2611.09792},
+  pdf = {https://arxiv.org/pdf/2611.09792},
+  code = {https://github.com/sawarniayush/agent-evaluation-sequential-randomization},
+  summary = {When does reviewing an AI agent’s next action improve the final outcome? We randomize when a reviewer steps in and use those experiments to compare different rules for intervening. Across three benchmarks, the value of review depends on both the action the agent proposes and the situation it faces.}
+}
+
 @inproceedings{sawarni2026policy,
-  title={Policy Learning with Abstention},
-  author={Sawarni, Ayush and Jin, Jikai and Whitehouse, Justin and Syrgkanis, Vasilis},
+  title = {Policy Learning with Abstention},
+  author = {Sawarni, Ayush and Jin, Jikai and Whitehouse, Justin and Syrgkanis, Vasilis},
   year = {2026},
   booktitle = {AISTATS},
   url = {https://arxiv.org/abs/2510.19672},
   pdf = {https://arxiv.org/pdf/2510.19672},
+  summary = {When should a learned policy defer a decision to an expert? We identify policies that perform nearly as well as the best one and use their disagreements to decide when to abstain. We show that this approach achieves fast regret rates even when treatment probabilities must be estimated.}
 }
 
-@inproceedings{sawarni2026causalreasoningbenchmark,
-  title = {CausalReasoningBenchmark},
-  author = {Ayush Sawarni and  Jiyuan Tan and Vasilis Syrgkanis},
+@misc{sawarni2026causalreasoningbenchmark,
+  title = {CausalReasoningBenchmark: A Real-World Benchmark for Disentangled Evaluation of Causal Identification and Estimation},
+  author = {Ayush Sawarni and Jiyuan Tan and Vasilis Syrgkanis},
   year = {2026},
-  booktitle = {(Under Submission) Oral presentation at RLEval Workshop, ACM CAIS}
+  eprint = {2602.20571},
+  archiveprefix = {arXiv},
+  periodical = {Under submission · Oral presentation at RLEval Workshop, ACM CAIS},
+  url = {https://arxiv.org/abs/2602.20571},
+  pdf = {https://arxiv.org/pdf/2602.20571},
+  summary = {A model can get a causal effect wrong by choosing an invalid research design or by implementing a valid design incorrectly. We build a benchmark from real studies and score these two steps separately. This lets us pinpoint where a model’s causal analysis breaks down.}
 }
+
 @inproceedings{sawarni2025preference,
-  title={Preference Learning with Response Time: Robust Losses and Guarantees},
-  author={Ayush Sawarni* and Sahasrajit Sarmasarkar* and Vasilis Syrgkanis},
+  title = {Preference Learning with Response Time: Robust Losses and Guarantees},
+  author = {Ayush Sawarni* and Sahasrajit Sarmasarkar* and Vasilis Syrgkanis},
   year = {2025},
   booktitle = {NeurIPS},
   url = {https://arxiv.org/abs/2505.22820},
   pdf = {https://arxiv.org/pdf/2505.22820},
   talk = {https://youtu.be/wiPLQZZORlk},
+  summary = {How long someone takes to choose between two options can reveal how strongly they prefer one over the other. We develop loss functions that use this signal to learn rewards. For linear models, the error bound grows polynomially with reward magnitude, improving on the exponential dependence of choice-only methods.}
 }
+
 @inproceedings{sawarni2024limitedadaptivity,
   title = {Generalized Linear Bandits with Limited Adaptivity},
   author = {Ayush Sawarni and Nirjhar Das and Siddharth Barman and Gaurav Sinha},
   year = {2024},
   booktitle = {NeurIPS},
-  url = {},
+  url = {https://arxiv.org/abs/2404.06831},
   pdf = {https://arxiv.org/pdf/2404.06831},
-  highlight = {(Spotlight)},
-  highlight_color = {#e74d3c}
+  highlight = {Spotlight},
+  summary = {We study how often a contextual bandit needs to update its policy. One algorithm schedules updates in advance for stochastic contexts. A second chooses when to update as observations arrive and handles adversarial contexts. Both achieve square-root regret up to logarithmic factors.}
 }
 
 @inproceedings{sawarni2023nash,
@@ -39,7 +61,8 @@
   year = {2023},
   booktitle = {NeurIPS},
   url = {https://arxiv.org/abs/2310.02023},
-  pdf = {https://arxiv.org/pdf/2310.02023.pdf}
+  pdf = {https://arxiv.org/pdf/2310.02023},
+  summary = {Nash regret measures how far the geometric mean of expected rewards falls below the best achievable reward. This makes rounds with very low rewards particularly costly. We develop a successive elimination algorithm for stochastic linear bandits and give guarantees for both finite and infinite action sets.}
 }
 
 @inproceedings{sawarni2023interventions,
@@ -47,9 +70,9 @@
   author = {Ayush Sawarni and Rahul Madhavan and Gaurav Sinha and Siddharth Barman},
   year = {2023},
   booktitle = {UAI},
-  periodical = {<em><strong>UAI</strong> 2023</em>},
-  url = {https://arxiv.org/pdf/2205.13930},
-  pdf = {https://arxiv.org/pdf/2305.04638.pdf}
+  url = {https://arxiv.org/abs/2305.04638},
+  pdf = {https://arxiv.org/pdf/2305.04638},
+  summary = {Which experiments help us identify a good intervention on a causal graph? We design a set of covering interventions that lets each experiment inform many candidate decisions. For graphs with bounded in-degree, our regret bound improves the dependence on graph size from linear to square root. We also study graphs with hidden variables.}
 }
 
 @inproceedings{sawarni2023fairness,
@@ -57,20 +80,20 @@
   author = {Siddharth Barman and Arindam Khan and Arnab Maiti and Ayush Sawarni},
   year = {2023},
   booktitle = {AAAI},
-  periodical = {AAAI 2023},
-  url = {https://arxiv.org/pdf/2205.13930},
-  pdf = {https://arxiv.org/pdf/2205.13930.pdf},
+  url = {https://arxiv.org/abs/2205.13930},
+  pdf = {https://arxiv.org/pdf/2205.13930},
   talk = {https://youtu.be/W3B01V_Tl7Q},
-  highlight = { (Oral)},
-  highlight_color = {#e74d3c},
-  author_note = {(Alphabetical Order)}
+  highlight = {Oral},
+  author_note = {(Alphabetical Order)},
+  summary = {A high average reward can mask poor outcomes for people who arrive during exploration. We use Nash social welfare to measure how rewards are distributed across rounds. We give a multi-armed bandit algorithm with a nearly tight Nash regret bound and a variant that works without knowing the time horizon.}
 }
 
-@mastersthesis{sawarni2022thesis,
-  title = {Bandit Algorithms: Fairness, Welfare and Applications to Causal Inference},
+@mastersthesis{sawarni2023thesis,
+  title = {Bandit Algorithms: Fairness, Welfare, and Applications in Causal Inference},
   author = {Ayush Sawarni},
-  year = {2022},
-  school = {Master's Thesis},
+  year = {2023},
+  school = {Indian Institute of Science},
   pdf = {assets/files/thesis.pdf},
-  url = {assets/files/thesis.pdf}
+  url = {assets/files/thesis.pdf},
+  summary = {This thesis studies fairness in sequential decisions and the design of experiments for causal inference. It develops bounds on Nash regret for multi-armed and linear bandits, then uses covering interventions to learn which actions work best in a causal graph.}
 }

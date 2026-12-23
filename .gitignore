@@ -1,0 +1,19 @@
+.DS_Store
+
+# Bundler and Jekyll
+/.bundle/
+/vendor/bundle/
+/_site/
+/.jekyll-cache/
+/.jekyll-metadata
+/.sass-cache/
+
+# Local CV builds, including editor output beside the TeX source
+/_cv-build/
+/scripts/Resume-AyushSawarni.aux
+/scripts/Resume-AyushSawarni.fdb_latexmk
+/scripts/Resume-AyushSawarni.fls
+/scripts/Resume-AyushSawarni.log
+/scripts/Resume-AyushSawarni.out
+/scripts/Resume-AyushSawarni.pdf
+/scripts/Resume-AyushSawarni.synctex.gz

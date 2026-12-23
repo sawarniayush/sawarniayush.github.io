@@ -1,0 +1,11 @@
+<ol class="news">
+{% for item in include.items %}
+  <li>
+    <span class="date">{{ item.date | escape }}</span>
+    <div>
+      {% if item.label %}<span class="news-label">{{ item.label | escape }}</span>{% endif %}
+      {{ item.text | markdownify }}
+    </div>
+  </li>
+{% endfor %}
+</ol>
