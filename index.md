@@ -15,7 +15,7 @@ After earning my bachelor’s degree from BITS Pilani, I worked at Goldman Sachs
 - **Causal inference**
   Theory and applications, with a focus on automating causal identification and estimation.
 - **AI evaluation and deployment**
-  Randomized experiments to assess the safety of AI agents and determine when to intervene.
+  Experimentation and causal inference to evaluate AI systems and guide their safe deployment.
 - **Decision making under uncertainty**
   Online learning, bandit algorithms, and reinforcement learning.
 
