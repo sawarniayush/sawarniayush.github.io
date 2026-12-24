@@ -53,6 +53,40 @@ body {
   background: white;
 }
 
+@media screen and (forced-colors: none) {
+  /* Frame the page with the sky and the pond from the same illustration. */
+  body::before, body::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("../img/reflected-universe.webp") left top / 100% auto no-repeat;
+  }
+  body::before {
+    top: calc(var(--header) + 4px);
+    width: 100%;
+    height: min(31vw, 54vh);
+    mask-image: linear-gradient(black 25%, transparent);
+    opacity: .065;
+  }
+  body::after {
+    bottom: 0;
+    width: 100%;
+    aspect-ratio: 4.2;
+    background-position: left bottom;
+    mask-image: linear-gradient(to right, black 35%, transparent 60%);
+    opacity: .095;
+  }
+  @media (width > 48rem) {
+    /* Fit below the profile, or in the left margin on short screens. */
+    body::after {
+      width: clamp(24vw, calc((100vh - 42rem) * 4.5), 84vw);
+      opacity: .16;
+    }
+  }
+}
+
 h1, h2, h3, h4, p, ul, ol, pre { margin: 0; }
 h1, h2, h3, h4, strong { color: var(--ink); }
 strong { font-weight: 700; }
